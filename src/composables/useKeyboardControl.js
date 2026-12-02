@@ -1,9 +1,13 @@
 import { onMounted, onUnmounted } from 'vue'
 
-export function useKeyboardControl(status, play, stop) {
+export function useKeyboardControl(status, play, stop, settings) {
     function changePlaying(event) {
         if (event.code === 'Space') {
             status.playing ? stop() : play()
+        }
+
+        if (event.code === 'KeyP') {
+            settings.isCompactMode = !settings.isCompactMode
         }
     }
 

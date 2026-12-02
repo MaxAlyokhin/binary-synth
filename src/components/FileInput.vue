@@ -149,7 +149,7 @@ onMounted(() => {
 
 <style lang="scss" scoped>
 .file {
-    label {
+    &__upload {
         cursor: pointer;
         display: block;
         height: 40px;
@@ -157,7 +157,6 @@ onMounted(() => {
         max-width: 323px;
         text-align: center;
         margin: 0 auto;
-        margin-bottom: 10px;
     }
 
     input[type='file'] {

@@ -254,6 +254,15 @@ watch(bynaryInSelectedBitness, (newValue) => {
         font-weight: 800;
     }
 
+    &--compact {
+        @media (max-width: 675px) {
+            .status__common,
+            .status__title {
+                display: none;
+            }
+        }
+    }
+
     &__name {
         max-width: 1000px;
     }
@@ -268,7 +277,7 @@ watch(bynaryInSelectedBitness, (newValue) => {
         font-size: 15px;
 
         @media (max-width: 1110px) {
-            font-size: 12px;
+            font-size: 13px;
         }
 
         @media (max-width: 1023px) {
@@ -281,7 +290,11 @@ watch(bynaryInSelectedBitness, (newValue) => {
             grid-template-columns: repeat(5, 1fr);
 
             @media (max-width: 1023px) {
-                grid-template-columns: repeat(2, 1fr);
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            @media (max-width: 1110px) {
+                font-size: 11px;
             }
         }
     }

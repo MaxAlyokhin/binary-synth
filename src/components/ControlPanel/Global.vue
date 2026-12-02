@@ -167,16 +167,16 @@ function validateInertia(newValue) {
             </div>
         </div>
 
-        <SampleRate />
+        <SampleRate v-show="!settings.isCompactMode" />
 
-        <div
+        <div v-show="!settings.isCompactMode"
             class="module__wrapper module__container module__container--block-row"
         >
             <span>Inertia</span>
             <input type="number" name="inertia" ref="inertiaElement" :value="settings.inertia" @input="validateInertia($event.target.value)" />
         </div>
 
-        <div class="module__container module__container--block-row">
+        <div v-show="!settings.isCompactMode" class="module__container module__container--block-row">
             <span>Loop</span>
             <div class="module__container module__container--radio">
                 <div class="radio-element">
@@ -190,7 +190,7 @@ function validateInertia(newValue) {
             </div>
         </div>
 
-        <div class="module__container module__container--block-row">
+        <div v-show="!settings.isCompactMode" class="module__container module__container--block-row">
             <span>Random time gap</span>
             <div class="module__container module__container--radio">
                 <div class="radio-element">
@@ -204,7 +204,7 @@ function validateInertia(newValue) {
             </div>
         </div>
 
-        <div class="module__container module__container--block-row">
+        <div v-show="!settings.isCompactMode" class="module__container module__container--block-row">
             <span>MIDI</span>
             <div class="module__container module__container--radio">
                 <div class="radio-element">

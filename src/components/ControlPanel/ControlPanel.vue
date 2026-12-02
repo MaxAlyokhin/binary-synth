@@ -23,6 +23,7 @@ import { computed, onMounted } from 'vue'
 import { useFileStore, useSettingsStore, useStatusStore } from '../../stores/globalStore.js'
 
 // Components
+import FileInput from '../FileInput.vue'
 import SettingsExchange from './SettingsExchange.vue'
 import Filter from './Filter.vue'
 import LFO from './LFO.vue'
@@ -71,7 +72,7 @@ const midiScheduler = useMidiScheduler(settings, status, bynaryInSelectedBitness
 const playbackControl = usePlaybackControl(file, settings, status, audioGraph, oscillatorScheduler, midiScheduler)
 
 // Initialize keyboard control
-useKeyboardControl(status, playbackControl.play, playbackControl.stop)
+useKeyboardControl(status, playbackControl.play, playbackControl.stop, settings)
 
 // Setup watchers
 audioGraph.setupAudioWatchers(status)
@@ -89,13 +90,15 @@ onMounted(() => {
 <template>
     <Transition name="opacity" mode="out-in" appear>
         <div class="control" :class="{ deactive: !file.loaded }">
-            <SettingsExchange />
-
-            <div class="control__playing">
-                <button class="control__play button" :class="{ active: status.playing }" @click="playbackControl.play">Play</button>
-                <button class="control__play button" :class="{ deactive: !status.playing && file.loaded }" @click="playbackControl.stop">
-                    Stop
-                </button>
+            <div class="control__top" :class="{ 'control__top--compact': settings.isCompactMode }" v-show="!settings.isCompactMode">
+                <FileInput />
+                <SettingsExchange />
+                <div class="control__playing" :class="{ 'control__playing--compact': settings.isCompactMode }">
+                    <button class="control__play button" :class="{ active: status.playing }" @click="playbackControl.play">Play</button>
+                    <button class="control__play button" :class="{ deactive: !status.playing && file.loaded }" @click="playbackControl.stop">
+                        Stop
+                    </button>
+                </div>
             </div>
 
             <div class="control__inputs">
@@ -139,6 +142,13 @@ onMounted(() => {
         justify-content: center;
         column-gap: 10px;
         width: 100%;
+    }
+
+    &__top {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        gap: 10px;
     }
 }
 </style>

@@ -41,6 +41,7 @@ export const useSettingsStore = defineStore('settings', () => {
     })
     const bitness = ref('8')
     const panner = ref(0)
+    const isCompactMode = ref(false)
     const loop = ref(true)
     const isRandomTimeGap = ref(true)
     const midiMode = ref(false)
@@ -77,6 +78,7 @@ export const useSettingsStore = defineStore('settings', () => {
         LFO,
         bitness,
         panner,
+        isCompactMode,
         loop,
         isRandomTimeGap,
         midi,
